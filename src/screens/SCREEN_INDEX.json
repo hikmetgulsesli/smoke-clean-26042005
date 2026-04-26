@@ -1,0 +1,29 @@
+[
+  {
+    "screenId": "5ef4e9b5150140afaf9d9ce53357007b",
+    "title": "Ana Sayfa (Sayaç)",
+    "componentName": "AnaSayfaSayac",
+    "file": "src/screens/AnaSayfaSayac.tsx",
+    "buttons": 4,
+    "inputs": 0,
+    "links": 2
+  },
+  {
+    "screenId": "21625692965b40aeb5f3de4128a0a74a",
+    "title": "Hata Durumu (Sessiz Fallback)",
+    "componentName": "HataDurumuSessizFallback",
+    "file": "src/screens/HataDurumuSessizFallback.tsx",
+    "buttons": 3,
+    "inputs": 0,
+    "links": 0
+  },
+  {
+    "screenId": "4dfbadc0cb2646658388774c9fe43283",
+    "title": "Başlangıç Durumu (Boş)",
+    "componentName": "BaslangicDurumuBos",
+    "file": "src/screens/BaslangicDurumuBos.tsx",
+    "buttons": 5,
+    "inputs": 0,
+    "links": 2
+  }
+]

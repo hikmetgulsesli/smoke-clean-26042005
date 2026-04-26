@@ -1,0 +1,417 @@
+[
+  {
+    "screenId": "5ef4e9b5150140afaf9d9ce53357007b",
+    "screenTitle": "Ana Sayfa (Sayaç)",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "link",
+        "label": "timer\nSAYAÇ",
+        "href": "#",
+        "line": 134
+      },
+      {
+        "type": "link",
+        "label": "history\nGEÇMİŞ",
+        "href": "#",
+        "line": 138
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 88
+      },
+      {
+        "type": "button",
+        "label": "add\nArtır",
+        "line": 111
+      },
+      {
+        "type": "button",
+        "label": "remove\nAzalt",
+        "line": 117
+      },
+      {
+        "type": "button",
+        "label": "restart_alt\nSıfırla",
+        "line": 122
+      },
+      {
+        "type": "button",
+        "label": "[icon: settings]",
+        "line": 89
+      },
+      {
+        "type": "button",
+        "label": "[icon: add]",
+        "line": 112
+      },
+      {
+        "type": "button",
+        "label": "[icon: remove]",
+        "line": 118
+      },
+      {
+        "type": "button",
+        "label": "[icon: restart_alt]",
+        "line": 123
+      },
+      {
+        "type": "button",
+        "label": "[icon: timer]",
+        "line": 135
+      },
+      {
+        "type": "button",
+        "label": "[icon: history]",
+        "line": 139
+      }
+    ],
+    "navigation": [
+      {
+        "type": "link",
+        "label": "timer\nSAYAÇ",
+        "href": "#",
+        "line": 134
+      },
+      {
+        "type": "link",
+        "label": "history\nGEÇMİŞ",
+        "href": "#",
+        "line": 138
+      }
+    ],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 88
+      },
+      {
+        "type": "button",
+        "label": "add\nArtır",
+        "line": 111
+      },
+      {
+        "type": "button",
+        "label": "remove\nAzalt",
+        "line": 117
+      },
+      {
+        "type": "button",
+        "label": "restart_alt\nSıfırla",
+        "line": 122
+      },
+      {
+        "type": "button",
+        "label": "[icon: settings]",
+        "line": 89
+      },
+      {
+        "type": "button",
+        "label": "[icon: add]",
+        "line": 112
+      },
+      {
+        "type": "button",
+        "label": "[icon: remove]",
+        "line": 118
+      },
+      {
+        "type": "button",
+        "label": "[icon: restart_alt]",
+        "line": 123
+      },
+      {
+        "type": "button",
+        "label": "[icon: timer]",
+        "line": 135
+      },
+      {
+        "type": "button",
+        "label": "[icon: history]",
+        "line": 139
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 12,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "21625692965b40aeb5f3de4128a0a74a",
+    "screenTitle": "Hata Durumu (Sessiz Fallback)",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "remove",
+        "line": 111
+      },
+      {
+        "type": "button",
+        "label": "add",
+        "line": 114
+      },
+      {
+        "type": "button",
+        "label": "Sıfırla",
+        "line": 118
+      },
+      {
+        "type": "button",
+        "label": "[icon: cloud_off]",
+        "line": 96
+      },
+      {
+        "type": "button",
+        "label": "[icon: warning]",
+        "line": 105
+      },
+      {
+        "type": "button",
+        "label": "[icon: remove]",
+        "line": 112
+      },
+      {
+        "type": "button",
+        "label": "[icon: add]",
+        "line": 115
+      },
+      {
+        "type": "button",
+        "label": "[icon: timer]",
+        "line": 125
+      },
+      {
+        "type": "button",
+        "label": "[icon: history]",
+        "line": 129
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "remove",
+        "line": 111
+      },
+      {
+        "type": "button",
+        "label": "add",
+        "line": 114
+      },
+      {
+        "type": "button",
+        "label": "Sıfırla",
+        "line": 118
+      },
+      {
+        "type": "button",
+        "label": "[icon: cloud_off]",
+        "line": 96
+      },
+      {
+        "type": "button",
+        "label": "[icon: warning]",
+        "line": 105
+      },
+      {
+        "type": "button",
+        "label": "[icon: remove]",
+        "line": 112
+      },
+      {
+        "type": "button",
+        "label": "[icon: add]",
+        "line": 115
+      },
+      {
+        "type": "button",
+        "label": "[icon: timer]",
+        "line": 125
+      },
+      {
+        "type": "button",
+        "label": "[icon: history]",
+        "line": 129
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 9,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "4dfbadc0cb2646658388774c9fe43283",
+    "screenTitle": "Başlangıç Durumu (Boş)",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "link",
+        "label": "timer\nSAYAÇ",
+        "href": "#",
+        "line": 150
+      },
+      {
+        "type": "link",
+        "label": "history\nGEÇMİŞ",
+        "href": "#",
+        "line": 155
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 93
+      },
+      {
+        "type": "button",
+        "label": "add\nArtır",
+        "line": 124
+      },
+      {
+        "type": "button",
+        "label": "remove\nAzalt",
+        "line": 129
+      },
+      {
+        "type": "button",
+        "label": "refresh\nSıfırla",
+        "line": 134
+      },
+      {
+        "type": "button",
+        "label": "refresh",
+        "line": 140
+      },
+      {
+        "type": "button",
+        "label": "[icon: settings]",
+        "line": 94
+      },
+      {
+        "type": "button",
+        "label": "[icon: info]",
+        "line": 117
+      },
+      {
+        "type": "button",
+        "label": "[icon: add]",
+        "line": 125
+      },
+      {
+        "type": "button",
+        "label": "[icon: remove]",
+        "line": 130
+      },
+      {
+        "type": "button",
+        "label": "[icon: refresh]",
+        "line": 135
+      },
+      {
+        "type": "button",
+        "label": "[icon: refresh]",
+        "line": 141
+      },
+      {
+        "type": "button",
+        "label": "[icon: timer]",
+        "line": 151
+      },
+      {
+        "type": "button",
+        "label": "[icon: history]",
+        "line": 156
+      }
+    ],
+    "navigation": [
+      {
+        "type": "link",
+        "label": "timer\nSAYAÇ",
+        "href": "#",
+        "line": 150
+      },
+      {
+        "type": "link",
+        "label": "history\nGEÇMİŞ",
+        "href": "#",
+        "line": 155
+      }
+    ],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 93
+      },
+      {
+        "type": "button",
+        "label": "add\nArtır",
+        "line": 124
+      },
+      {
+        "type": "button",
+        "label": "remove\nAzalt",
+        "line": 129
+      },
+      {
+        "type": "button",
+        "label": "refresh\nSıfırla",
+        "line": 134
+      },
+      {
+        "type": "button",
+        "label": "refresh",
+        "line": 140
+      },
+      {
+        "type": "button",
+        "label": "[icon: settings]",
+        "line": 94
+      },
+      {
+        "type": "button",
+        "label": "[icon: info]",
+        "line": 117
+      },
+      {
+        "type": "button",
+        "label": "[icon: add]",
+        "line": 125
+      },
+      {
+        "type": "button",
+        "label": "[icon: remove]",
+        "line": 130
+      },
+      {
+        "type": "button",
+        "label": "[icon: refresh]",
+        "line": 135
+      },
+      {
+        "type": "button",
+        "label": "[icon: refresh]",
+        "line": 141
+      },
+      {
+        "type": "button",
+        "label": "[icon: timer]",
+        "line": 151
+      },
+      {
+        "type": "button",
+        "label": "[icon: history]",
+        "line": 156
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 15,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  }
+]

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hata Durumu - SAYAÇ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#b4c5ff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-bright": "#31394d",
+                        "outline-variant": "#434655",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-secondary-container": "#ffc8c1",
+                        "on-primary-fixed": "#00174b",
+                        "on-error": "#690005",
+                        "tertiary-container": "#5e6e85",
+                        "secondary-container": "#bb0112",
+                        "surface-variant": "#2d3449",
+                        "primary-container": "#2563eb",
+                        "surface-container-high": "#222a3d",
+                        "inverse-primary": "#0053db",
+                        "on-surface": "#dae2fd",
+                        "surface-dim": "#0b1326",
+                        "on-primary": "#002a78",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary": "#213145",
+                        "surface-container-low": "#131b2e",
+                        "background": "#0b1326",
+                        "on-primary-container": "#eeefff",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "primary": "#b4c5ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-secondary-fixed": "#410002",
+                        "surface-container-lowest": "#060e20",
+                        "inverse-on-surface": "#283044",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#93000b",
+                        "on-secondary": "#690005",
+                        "outline": "#8d90a0",
+                        "secondary-fixed": "#ffdad6",
+                        "on-background": "#dae2fd",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container": "#171f33",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary-container": "#e9f0ff",
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#c3c6d7",
+                        "surface": "#0b1326",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "secondary": "#ffb4ab",
+                        "error": "#ffb4ab",
+                        "tertiary": "#b7c8e1",
+                        "tertiary-fixed-dim": "#b7c8e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    "fontSize": {}
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: theme('colors.surface-dim');
+            color: theme('colors.on-surface');
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative overflow-hidden bg-surface-dim">
+<div class="absolute inset-0 bg-gradient-to-b from-error-container/10 to-surface-dim pointer-events-none"></div>
+<main class="relative z-10 flex flex-col items-center justify-center w-full max-w-md px-6 py-12 gap-12">
+<div class="text-center flex flex-col items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-error-container/20 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-error text-3xl" style="font-variation-settings: 'FILL' 1;">cloud_off</span>
+</div>
+<h1 class="text-[28px] font-semibold text-error tracking-tight font-headline">Veri Kaydedilemedi</h1>
+<p class="text-[16px] font-normal text-on-surface-variant font-body leading-relaxed max-w-[300px]">
+                Yerel depolama (localStorage) erişilemez durumda, ancak sayaç çalışmaya devam edecek.
+            </p>
+</div>
+<div class="bg-surface-container-high w-full rounded-xl p-8 flex flex-col items-center gap-8 shadow-[0_20px_40px_rgba(0,0,0,0.4)] relative">
+<div class="absolute -top-3 right-4 bg-error-container text-on-error-container px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase flex items-center gap-1 shadow-lg">
+<span class="material-symbols-outlined text-[14px]">warning</span> Çevrimdışı Mod
+            </div>
+<div class="text-[56px] font-bold text-on-surface font-display tracking-tighter leading-none py-4">
+                42
+            </div>
+<div class="flex items-center gap-4 w-full justify-center">
+<button class="w-16 h-16 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center hover:bg-error-container transition-colors active:scale-95">
+<span class="material-symbols-outlined text-2xl font-bold">remove</span>
+</button>
+<button class="w-20 h-20 rounded-xl bg-primary-container bg-gradient-to-b from-primary-container to-inverse-primary text-on-primary-container flex items-center justify-center shadow-lg hover:brightness-110 transition-all active:scale-95">
+<span class="material-symbols-outlined text-4xl font-bold">add</span>
+</button>
+</div>
+<button class="text-[12px] font-semibold text-tertiary tracking-wider uppercase hover:bg-surface-variant px-4 py-2 rounded-lg transition-colors mt-2">
+                Sıfırla
+            </button>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-12 bg-slate-950 dark:bg-[#0b1326]">
+<div class="flex flex-col items-center justify-center text-blue-200 dark:text-[#b4c5ff] border-t-2 border-blue-400 opacity-80 active:opacity-100 transition-opacity w-full h-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-['Inter'] text-[10px] font-bold tracking-[0.2em] mt-1">SAYAÇ</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-600 dark:text-[#5e6e85] hover:text-blue-100 transition-colors w-full h-full">
+<span class="material-symbols-outlined">history</span>
+<span class="font-['Inter'] text-[10px] font-bold tracking-[0.2em] mt-1">GEÇMİŞ</span>
+</div>
+</div>
+</body></html>

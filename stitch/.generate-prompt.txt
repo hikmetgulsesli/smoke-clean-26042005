@@ -1,0 +1,271 @@
+# Ürün Gereksinimleri Dokümanı (PRD)
+## Proje Adı: smoke-clean-26042005 — Sayaç Uygulaması
+
+---
+
+## 1. Genel Bakış
+
+Bu proje, bir React 18 + Vite + TypeScript ortamında çalışan basit bir sayaç uygulamasıdır. Kullanıcılar ekranda gösterilen sayıyı arttırabilir, azaltabilir ve sıfırlayabilir. Sayacın mevcut değeri tarayıcının localStorage'ında kalıcı olarak saklanır; sayfa yenilendiğinde veya tarayıcı kapatılıp açıldığında değer korunur. Uygulama Türkçe arayüze sahiptir ve sistem smoke testi amacıyla geliştirilmektedir.
+
+Hedef kitle: Test kullanıcıları, sistem doğrulama ekibi. Bu uygulama, pipeline'ın tüm adımlarını (plan → design → stories → implement → review) end-to-end test etmek için kullanılacak bir referans projedir.
+
+---
+
+## 2. Hedefler
+
+1. **Fonksiyonel doğrulama:** Arttır, azalt ve sıfırla butonları ile sayaç değerinin doğru şekilde güncellenmesi.
+2. **Kalıcılık:** Sayacın değeri localStorage'da saklanmalı ve sayfa yenilendiğinde korunmalı.
+3. **Erişilebilir tasarım:** WCAG 2.1 AA uyumlu, klavye navigasyonu destekleyen, ekran okuyucu uyumlu arayüz.
+4. **Mobil uyumluluk:** 320px'den 1920px'e kadar tüm ekran boyutlarında düzgün görüntüleme.
+5. **Hızlı yükleme:** Vite ile optimize edilmiş build, ilk yükleme süresi 2 saniyenin altında.
+6. **Sıfır bağımlılık:** Sadece React 18, TypeScript ve Vite kullanılarak minimal bir bundle oluşturulması.
+
+---
+
+## 3. Tech Stack Detayı
+
+- **Framework:** React 18.x
+- **Build Tool:** Vite 5.x
+- **Programlama Dili:** TypeScript 5.x (strict mode)
+- **Styling:** CSS Modules veya vanilla CSS (harici bir CSS framework'ü kullanılmaz)
+- **State Yönetimi:** React useState + useEffect (useReducer gereksiz — uygulama çok basit)
+- **Storage:** Web Storage API (localStorage) — harici bir kütüphane kullanılmaz
+- **Routing:** Yok (tek sayfa, tek ekran)
+- **Icons:** Lucide React (buton ikonları için)
+- **Testing:** Vitest + React Testing Library (pipeline smoke testi kapsamında)
+
+---
+
+## 4. Fonksiyonel Gereksinimler
+
+### 4.1 Sayaç Gösterimi
+- Ekranda mevcut sayaç değeri büyük font ile merkezi olarak gösterilir.
+- Başlangıç değeri: localStorage'da kayıtlı bir değer varsa o, yoksa 0'dır.
+- Değer negatif olabilir (azaltma sınırı yok).
+- Büyük sayılarda binlik ayracı gösterimi yapılır (1,234 gibi).
+
+### 4.2 Arttır Butonu
+- "+1" etiketli buton, sayaç değerini 1 artırır.
+- Her tıklamada anlık güncelleme yapılır ve localStorage'a yazılır.
+- Buton devre dışı bırakılamaz (sürekli aktif).
+- Klavye: "A" tuşu ile tetiklenebilir (accesskey atrıbute ile).
+
+### 4.3 Azalt Butonu
+- "-1" etiketli buton, sayaç değerini 1 azaltır.
+- Her tıklamada anlık güncelleme yapılır ve localStorage'a yazılır.
+- Negatif değerlere izin verilir.
+- Klavye: "Z" tuşu ile tetiklenebilir.
+
+### 4.4 Sıfırla Butonu
+- "Sıfırla" etiketli buton, sayaç değerini 0'a ayarlar.
+- localStorage'daki değeri siler (veya 0 yazar).
+- Onay gerektirmez — doğrudan sıfırlar.
+- Klavye: "S" tuşu ile tetiklenebilir.
+
+### 4.5 Değer Kaydetme (localStorage)
+- Sayacın her güncellenişinde (arttır, azalt, sıfırla) değer `counter-value` anahtarı altında localStorage'a JSON olarak yazılır.
+- Sayfa yüklendiğinde (useEffect ile component mount oldığında) localStorage'dan değer okunur ve state'e atanır.
+- localStorage erişim hatası olduğunda (ör. private browsing modu) uygulama sessizce devam eder ve bellek içi state kullanır; kullanıcıya hata gösterilmez.
+
+### 4.6 Hata Durumları
+- localStorage okunamadığında: sessiz fallback, console.warn ile log.
+- Geçersiz sayısal değer localStorage'da ise: 0 ile başla ve log.
+- Butonlara ardışık çok hızlı tıklamada debounce yapılmaz — tüm tıklamalar işlenir.
+
+---
+
+## 5. Veri Modeli
+
+### 5.1 Counter Entity
+
+```typescript
+interface CounterState {
+  value: number;       // Mevcut sayaç değeri (-∞ ile +∞)
+  lastUpdated: number; // Unix timestamp (ms) — son güncelleme zamanı
+}
+```
+
+### 5.2 localStorage Schema
+
+```
+Key: "counter-value"
+Value (JSON string):
+{
+  "value": 0,
+  "lastUpdated": 1714156800000
+}
+```
+
+### 5.3 In-Memory State
+
+```typescript
+interface CounterState {
+  value: number;
+  isHydrated: boolean; // localStorage'dan değer yüklenip yüklenmediği
+  storageError: boolean; // localStorage erişim hatası olup olmadığı
+}
+```
+
+---
+
+## 6. UI/UX Gereksinimleri
+
+### 6.1 Design System
+
+- **Aesthetic:** Minimal — sade, süssüz, fonksiyonel. Yalnızca gerekli elementler.
+- **Renk Paleti:**
+
+| Rol | Hex Kodu | Kullanım |
+|-----|----------|----------|
+| Background | `#F8F9FA` | Sayfa arka planı |
+| Surface | `#FFFFFF` | Kart/container arka planı |
+| Primary | `#2563EB` | Arttır butonu arka planı |
+| Primary Hover | `#1D4ED8` | Arttır butonu hover |
+| Secondary | `#DC2626` | Azalt butonu arka planı |
+| Secondary Hover | `#B91C1C` | Azalt butonu hover |
+| Reset BG | `#6B7280` | Sıfırla butonu arka planı |
+| Reset Hover | `#4B5563` | Sıfırla butonu hover |
+| Text Primary | `#111827` | Sayaç değeri, başlık |
+| Text Secondary | `#6B7280` | Etiketler, açıklamalar |
+| Border | `#E5E7EB` | Kart kenarlığı, ayırıcılar |
+| Success | `#059669` | (kullanılmıyor, placeholder) |
+| Error | `#DC2626` | (kullanılmıyor, placeholder) |
+
+- **Tipografi:**
+  - Heading: Inter, 700 weight, 48px (sayaç değeri)
+  - Body: Inter, 400 weight, 16px (buton etiketleri)
+  - Monospace: JetBrains Mono, 500 weight, 16px (opsiyonel, debug için)
+- **Icon Library:** Lucide React — `Plus`, `Minus`, `RotateCcw` ikonları
+
+### 6.2 Spacing & Components
+
+- **Spacing Scale:** 4px (0.25rem), 8px (0.5rem), 16px (1rem), 24px (1.5rem), 32px (2rem), 48px (3rem)
+- **Border Radius:**
+  - Butonlar: 8px
+  - Kart container: 12px
+  - Input yok (form elementi yok)
+- **Shadow:**
+  - Kart: `0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06)`
+  - Buton hover: `0 4px 6px rgba(0,0,0,0.1)`
+- **Button Pattern:**
+  - Minimum touch target: 44x44px
+  - Padding: 12px 24px
+  - Font: 16px, 600 weight
+  - Transition: background-color 150ms ease
+
+---
+
+## 7. Non-Functional Requirements
+
+### 7.1 Performans
+- İlk yükleme (Lighthouse): < 2 saniye (production build)
+- Bundle size hedefi: < 100KB gzipped (JS + CSS)
+- Sayfa geçişi: YOK (tek sayfa, SPA)
+- Her işlem (arttır/azalt/sıfırla): < 16ms (60fps)
+
+### 7.2 Erişilebilirlik (WCAG 2.1 AA)
+- Tüm butonlar `aria-label` ile etiketlenmiş (örn. "Sayaç değerini 1 artır")
+- Sayaç değeri `aria-live="polite"` ile duyurulur (value değişince screen reader bildirir)
+- Focus state: Tüm butonlarda 2px offset outline (`#2563EB`)
+- Kontrast oranı: Text on background minimum 4.5:1
+- Keyboard navigation: Tab ile sırasıyla butonlar arasında gezilebilir; Enter/Space ile tetiklenebilir
+- Touch hedefleri: Minimum 44x44px
+
+### 7.3 Tarayıcı Desteği
+- Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- iOS Safari 14+, Android Chrome 90+
+- Responsive: mobile 320px → desktop 1920px
+- localStorage desteği gerektirir (desteklemeyen tarayıcılarda sessiz fallback)
+
+### 7.4 Lighthouse Hedefleri
+- Performance: ≥ 95
+- Accessibility: ≥ 100
+- Best Practices: ≥ 100
+- SEO: N/A (SPA, başlık statik)
+
+---
+
+## 8. Proje Yapısı
+
+```
+smoke-clean-26042005/
+├── src/
+│   ├── components/
+│   │   ├── CounterDisplay/
+│   │   │   ├── CounterDisplay.tsx
+│   │   │   └── CounterDisplay.module.css
+│   │   ├── ActionButtons/
+│   │   │   ├── ActionButtons.tsx
+│   │   │   └── ActionButtons.module.css
+│   │   └── ResetButton/
+│   │       ├── ResetButton.tsx
+│   │       └── ResetButton.module.css
+│   ├── hooks/
+│   │   └── useCounter.ts          # Sayaç state + localStorage yönetimi
+│   ├── types/
+│   │   └── counter.ts            # TypeScript tipleri
+│   ├── utils/
+│   │   └── storage.ts            # localStorage yardımcı fonksiyonları
+│   ├── App.tsx
+│   ├── App.css
+│   └── main.tsx
+├── public/
+│   └── favicon.svg
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+---
+
+## 9. Window State (testing/dogfood için)
+
+```typescript
+window.app = {
+  state: 'idle',      // idle | loading | error
+  counter: {
+    value: 0,         // Mevcut sayaç değeri
+    isHydrated: true, // localStorage'dan yüklenip yüklenmediği
+  },
+  version: '1.0.0',   // Uygulama versiyonu
+};
+```
+
+---
+
+## 10. Ekranlar
+
+| # | Ekran Adı | Tür | Açıklama |
+|---|-----------|-----|----------|
+| 1 | Ana Sayfa (Counter) | main | Sayaç değeri, arttır/azalt/sıfırla butonları — tek ve tek ekran |
+| 2 | Hata Durumu (Error) | error-state | localStorage erişilemez olduğunda gösterilen sessiz fallback — kullanıcıya gösterilmez, console log |
+| 3 | Başlangıç Durumu (Initial) | empty-state | localStorage boş iken sayaç 0 olarak gösterilir — başlangıç empty state |
+
+**Not:** Modal veya ayrı sayfa yoktur. Uygulama tek ekranlıdır. Yukarıdaki 3 satır gereksinim olarak listelenmiştir (main + 2 internal state representation).
+
+---
+
+## 11. Kabul Kriterleri
+
+- [ ] `npm run dev` ile uygulama yerel olarak ayağa kalkar
+- [ ] Arttır butonu değeri 1 artırır ve localStorage'a kaydeder
+- [ ] Azalt butonu değeri 1 azaltır ve localStorage'a kaydeder
+- [ ] Sıfırla butonu değeri 0 yapar ve localStorage'ı günceller
+- [ ] Sayfa yenilendiğinde son değer korunur
+- [ ] Negatif değerler desteklenir
+- [ ] Butonlar minimum 44x44px touch target sağlar
+- [ ] Lighthouse Accessibility ≥ 100
+- [ ] Build: `npm run build` başarılı, < 100KB gzipped
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.
